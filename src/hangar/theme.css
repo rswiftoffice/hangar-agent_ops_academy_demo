@@ -1,0 +1,425 @@
+/*
+ * Hangar theme for React apps (ADR-064): Tailwind CSS 4 + shadcn/ui on Hangar
+ * UI's tokens. Hangar platform file: rewritten on every change, never edit it.
+ * Put the app's own styles in its own CSS file under src/.
+ *
+ * Only Hangar's semantic colours exist (bg-background, text-foreground,
+ * bg-primary, text-muted-foreground, border-border, bg-success-soft, ...):
+ * Tailwind's palette (bg-blue-500) is removed on purpose. Dark mode comes from
+ * the tokens, so components never need `dark:` classes.
+ *
+ * Look, set on <html> in index.html, all optional:
+ *   data-hui-direction = console | workspace | report | form | showcase | play
+ *   data-hui-accent    = blue | teal | green | amber | red-orange | violet
+ *   data-theme         = light | dark (absent = follow the device)
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--hui-font);
+  --font-mono: var(--hui-mono);
+
+  --text-xs: var(--hui-text-xs);
+  --text-sm: var(--hui-text-sm);
+  --text-base: var(--hui-text-md);
+  --text-lg: var(--hui-text-lg);
+  --text-xl: var(--hui-text-xl);
+  --text-2xl: var(--hui-text-2xl);
+
+  --radius-sm: calc(var(--hui-radius-sm) - 2px);
+  --radius-md: var(--hui-radius-sm);
+  --radius-lg: var(--hui-radius);
+  --radius-xl: var(--hui-radius-lg);
+
+  --shadow-xs: var(--hui-shadow-sm);
+  --shadow-sm: var(--hui-shadow-sm);
+  --shadow-md: var(--hui-shadow);
+  --shadow-lg: var(--hui-shadow-lg);
+}
+
+/* Hangar UI tokens, the same values as hangar-ui.css (light, dark, directions, accents). */
+/* hangar-ui tokens: start */
+:root {
+  color-scheme: light;
+  --hui-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hui-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --hui-bg: #f6f7f9;
+  --hui-surface: #ffffff;
+  --hui-surface-2: #f1f3f6;
+  --hui-surface-3: #e7eaef;
+  --hui-border: #e1e5eb;
+  --hui-border-strong: #c9cfd8;
+  /* Form-control boundary, WCAG 1.4.11 needs 3:1: #868d99 is 3.34:1 on white and
+     3.12:1 on --hui-bg. (--hui-border-strong was 1.57:1 on white.) */
+  --hui-border-input: #868d99;
+  --hui-text: #111827;
+  --hui-text-2: #4b5563;
+  /* WCAG 1.4.3 needs 4.5:1 on every surface: #6b7280 was 4.35:1 on --hui-surface-2
+     (card footers, hovered rows); #636a77 is 4.90:1 there and 4.51:1 on --hui-surface-3. */
+  --hui-text-3: #636a77;
+
+  --hui-accent: #2456c9;
+  --hui-accent-hover: #1d47a8;
+  --hui-accent-soft: #e8eefb;
+  --hui-accent-text: #ffffff;
+  --hui-focus: rgb(36 86 201 / 0.35);
+
+  --hui-success: #16794a;
+  --hui-success-soft: #e3f4ea;
+  --hui-warning: #9a5b00;
+  --hui-warning-soft: #fdf1dc;
+  --hui-danger: #c42b2b;
+  --hui-danger-hover: #a52121;
+  --hui-danger-soft: #fce8e8;
+  --hui-info: #1f6f8b;
+  --hui-info-soft: #e2f1f6;
+  /* Text on a solid success/danger fill. */
+  --hui-on-status: #ffffff;
+  /* Chart series (1.1): a fixed palette, never the accent or a status colour,
+     so no accent can repeat a series. Distinct hues (blue, orange, teal,
+     violet, magenta) in this order, each 4.5:1 or more on every surface. */
+  --hui-chart-1: #2456c9;
+  --hui-chart-2: #c4520f;
+  --hui-chart-3: #0f7d72;
+  --hui-chart-4: #7c3aed;
+  --hui-chart-5: #b8336a;
+
+  --hui-radius-sm: 6px;
+  --hui-radius: 10px;
+  --hui-radius-lg: 14px;
+  --hui-shadow-sm: 0 1px 2px rgb(17 24 39 / 0.05);
+  --hui-shadow: 0 1px 2px rgb(17 24 39 / 0.05), 0 4px 12px rgb(17 24 39 / 0.05);
+  --hui-shadow-lg: 0 12px 32px rgb(17 24 39 / 0.14), 0 2px 6px rgb(17 24 39 / 0.06);
+
+  --hui-space-1: 4px;
+  --hui-space-2: 8px;
+  --hui-space-3: 12px;
+  --hui-space-4: 16px;
+  --hui-space-5: 24px;
+  --hui-space-6: 32px;
+  --hui-space-7: 48px;
+
+  --hui-container: 1200px;
+  --hui-topbar-h: 56px;
+  --hui-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Type scale and density (1.1). These are the 1.0 sizes; a direction preset
+     below changes them together. */
+  --hui-font-size: 14px;
+  --hui-leading: 1.5;
+  --hui-text-xs: 12px;
+  --hui-text-sm: 13px;
+  --hui-text-md: 14px;
+  --hui-text-lg: 16px;
+  --hui-text-xl: 22px;
+  --hui-text-2xl: 28px;
+  --hui-text-display: 40px;
+  --hui-display-weight: 650;
+  --hui-control-h: 34px;
+  --hui-control-h-sm: 28px;
+  --hui-control-h-lg: 40px;
+  --hui-input-h: 36px;
+  --hui-cell-py: 11px;
+  --hui-measure: 68ch;
+}
+
+/* ── Directions (1.1): <html data-hui-direction="…"> ─────────────────────────
+   Tokens only, never colours (the accent attribute owns colour), so contrast
+   is proven once per theme and accent. console is the 1.0 look. */
+:root[data-hui-direction="console"] {
+  --hui-font-size: 14px; --hui-leading: 1.5;
+  --hui-text-xs: 12px; --hui-text-sm: 13px; --hui-text-md: 14px; --hui-text-lg: 16px;
+  --hui-text-xl: 22px; --hui-text-2xl: 28px; --hui-text-display: 40px; --hui-display-weight: 650;
+  --hui-control-h: 34px; --hui-control-h-sm: 28px; --hui-control-h-lg: 40px; --hui-input-h: 36px; --hui-cell-py: 11px;
+  --hui-space-1: 4px; --hui-space-2: 8px; --hui-space-3: 12px; --hui-space-4: 16px;
+  --hui-space-5: 24px; --hui-space-6: 32px; --hui-space-7: 48px;
+  --hui-radius-sm: 6px; --hui-radius: 10px; --hui-radius-lg: 14px;
+  --hui-container: 1200px; --hui-measure: 68ch;
+}
+:root[data-hui-direction="workspace"] {
+  --hui-font-size: 15px; --hui-leading: 1.55;
+  --hui-text-xs: 12.5px; --hui-text-sm: 13.5px; --hui-text-md: 15px; --hui-text-lg: 17px;
+  --hui-text-xl: 24px; --hui-text-2xl: 30px; --hui-text-display: 44px; --hui-display-weight: 650;
+  --hui-control-h: 36px; --hui-control-h-sm: 30px; --hui-control-h-lg: 42px; --hui-input-h: 38px; --hui-cell-py: 12px;
+  --hui-space-1: 4px; --hui-space-2: 8px; --hui-space-3: 12px; --hui-space-4: 16px;
+  --hui-space-5: 24px; --hui-space-6: 36px; --hui-space-7: 52px;
+  --hui-radius-sm: 8px; --hui-radius: 12px; --hui-radius-lg: 16px;
+  --hui-container: 1200px; --hui-measure: 68ch;
+}
+:root[data-hui-direction="report"] {
+  --hui-font-size: 15px; --hui-leading: 1.55;
+  --hui-text-xs: 12.5px; --hui-text-sm: 13.5px; --hui-text-md: 15px; --hui-text-lg: 17px;
+  --hui-text-xl: 24px; --hui-text-2xl: 34px; --hui-text-display: 44px; --hui-display-weight: 650;
+  --hui-control-h: 36px; --hui-control-h-sm: 30px; --hui-control-h-lg: 42px; --hui-input-h: 38px; --hui-cell-py: 11px;
+  --hui-space-1: 4px; --hui-space-2: 8px; --hui-space-3: 12px; --hui-space-4: 16px;
+  --hui-space-5: 24px; --hui-space-6: 36px; --hui-space-7: 52px;
+  --hui-radius-sm: 6px; --hui-radius: 10px; --hui-radius-lg: 14px;
+  --hui-container: 1280px; --hui-measure: 72ch;
+}
+:root[data-hui-direction="form"] {
+  --hui-font-size: 16px; --hui-leading: 1.6;
+  --hui-text-xs: 13px; --hui-text-sm: 14px; --hui-text-md: 16px; --hui-text-lg: 18px;
+  --hui-text-xl: 28px; --hui-text-2xl: 32px; --hui-text-display: 44px; --hui-display-weight: 650;
+  --hui-control-h: 44px; --hui-control-h-sm: 36px; --hui-control-h-lg: 48px; --hui-input-h: 44px; --hui-cell-py: 12px;
+  --hui-space-1: 4px; --hui-space-2: 8px; --hui-space-3: 14px; --hui-space-4: 18px;
+  --hui-space-5: 28px; --hui-space-6: 36px; --hui-space-7: 56px;
+  --hui-radius-sm: 8px; --hui-radius: 12px; --hui-radius-lg: 18px;
+  --hui-container: 720px; --hui-measure: 60ch;
+}
+:root[data-hui-direction="showcase"] {
+  --hui-font-size: 16px; --hui-leading: 1.6;
+  --hui-text-xs: 13px; --hui-text-sm: 14px; --hui-text-md: 16px; --hui-text-lg: 19px;
+  --hui-text-xl: 32px; --hui-text-2xl: 40px; --hui-text-display: 56px; --hui-display-weight: 700;
+  --hui-control-h: 40px; --hui-control-h-sm: 32px; --hui-control-h-lg: 48px; --hui-input-h: 42px; --hui-cell-py: 12px;
+  --hui-space-1: 4px; --hui-space-2: 8px; --hui-space-3: 14px; --hui-space-4: 20px;
+  --hui-space-5: 32px; --hui-space-6: 48px; --hui-space-7: 80px;
+  --hui-radius-sm: 8px; --hui-radius: 14px; --hui-radius-lg: 20px;
+  --hui-container: 1120px; --hui-measure: 62ch;
+}
+:root[data-hui-direction="play"] {
+  --hui-font-size: 16px; --hui-leading: 1.5;
+  --hui-text-xs: 13px; --hui-text-sm: 14px; --hui-text-md: 16px; --hui-text-lg: 20px;
+  --hui-text-xl: 32px; --hui-text-2xl: 40px; --hui-text-display: 52px; --hui-display-weight: 750;
+  --hui-control-h: 44px; --hui-control-h-sm: 36px; --hui-control-h-lg: 52px; --hui-input-h: 44px; --hui-cell-py: 12px;
+  --hui-space-1: 4px; --hui-space-2: 8px; --hui-space-3: 14px; --hui-space-4: 18px;
+  --hui-space-5: 28px; --hui-space-6: 40px; --hui-space-7: 64px;
+  --hui-radius-sm: 10px; --hui-radius: 16px; --hui-radius-lg: 22px;
+  --hui-container: 1000px; --hui-measure: 60ch;
+}
+
+/* ── Accents (1.1): <html data-hui-accent="…"> ───────────────────────────────
+   Each set is WCAG AA in light and dark: the accent as text on every surface,
+   on its soft fill and as a solid fill under --hui-accent-text. blue is the
+   default. Dark values follow in the dark-theme blocks below. */
+:root[data-hui-accent="blue"] { --hui-accent: #2456c9; --hui-accent-hover: #1d47a8; --hui-accent-soft: #e8eefb; --hui-accent-text: #ffffff; --hui-focus: rgb(36 86 201 / 0.35); }
+:root[data-hui-accent="teal"] { --hui-accent: #0e716a; --hui-accent-hover: #0a5a54; --hui-accent-soft: #e0f2ef; --hui-accent-text: #ffffff; --hui-focus: rgb(14 113 106 / 0.35); }
+:root[data-hui-accent="green"] { --hui-accent: #137138; --hui-accent-hover: #0e5a2c; --hui-accent-soft: #e3f4e8; --hui-accent-text: #ffffff; --hui-focus: rgb(19 113 56 / 0.35); }
+:root[data-hui-accent="amber"] { --hui-accent: #a24a07; --hui-accent-hover: #833b05; --hui-accent-soft: #fdf0dc; --hui-accent-text: #ffffff; --hui-focus: rgb(162 74 7 / 0.35); }
+:root[data-hui-accent="red-orange"] { --hui-accent: #b23b0b; --hui-accent-hover: #8f2f08; --hui-accent-soft: #fdeee6; --hui-accent-text: #ffffff; --hui-focus: rgb(178 59 11 / 0.35); }
+:root[data-hui-accent="violet"] { --hui-accent: #6d28d9; --hui-accent-hover: #5b21b6; --hui-accent-soft: #f0eafd; --hui-accent-text: #ffffff; --hui-focus: rgb(109 40 217 / 0.35); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --hui-bg: #0e1116;
+    --hui-surface: #161a21;
+    --hui-surface-2: #1c212a;
+    --hui-surface-3: #252b36;
+    --hui-border: #262c37;
+    --hui-border-strong: #353d4b;
+    /* #636d7d is 3.33:1 on --hui-surface and 3.61:1 on --hui-bg (strong was 1.60:1). */
+    --hui-border-input: #636d7d;
+    --hui-text: #e8ebf0;
+    --hui-text-2: #aab2bf;
+    /* #848d9b was 4.24:1 on --hui-surface-3; #8c95a3 is 4.70:1 there. */
+    --hui-text-3: #8c95a3;
+    --hui-accent: #6b95f5;
+    --hui-accent-hover: #86a8f7;
+    --hui-accent-soft: #1b2743;
+    --hui-accent-text: #0b1020;
+    --hui-focus: rgb(107 149 245 / 0.4);
+    --hui-success: #4cc38a;
+    --hui-success-soft: #13291f;
+    --hui-warning: #e7a23b;
+    --hui-warning-soft: #2e2211;
+    --hui-danger: #f07070;
+    --hui-danger-hover: #f48b8b;
+    --hui-danger-soft: #331819;
+    --hui-info: #5bb8d6;
+    --hui-info-soft: #122a33;
+    --hui-on-status: #0e1116;
+    --hui-chart-1: #6b95f5;
+    --hui-chart-2: #f0975a;
+    --hui-chart-3: #3cc4b4;
+    --hui-chart-4: #b49afb;
+    --hui-chart-5: #f27aa9;
+    --hui-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --hui-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.25);
+    --hui-shadow-lg: 0 16px 40px rgb(0 0 0 / 0.5);
+  }
+  :root:not([data-theme="light"])[data-hui-accent="blue"] { --hui-accent: #6b95f5; --hui-accent-hover: #86a8f7; --hui-accent-soft: #1b2743; --hui-accent-text: #0b1020; --hui-focus: rgb(107 149 245 / 0.4); }
+  :root:not([data-theme="light"])[data-hui-accent="teal"] { --hui-accent: #2cc4b0; --hui-accent-hover: #5ad8c6; --hui-accent-soft: #0f2a28; --hui-accent-text: #04201d; --hui-focus: rgb(44 196 176 / 0.4); }
+  :root:not([data-theme="light"])[data-hui-accent="green"] { --hui-accent: #47c977; --hui-accent-hover: #74d998; --hui-accent-soft: #11291a; --hui-accent-text: #052e16; --hui-focus: rgb(71 201 119 / 0.4); }
+  :root:not([data-theme="light"])[data-hui-accent="amber"] { --hui-accent: #f0b232; --hui-accent-hover: #f5c662; --hui-accent-soft: #2e2410; --hui-accent-text: #1f1400; --hui-focus: rgb(240 178 50 / 0.4); }
+  :root:not([data-theme="light"])[data-hui-accent="red-orange"] { --hui-accent: #f5875a; --hui-accent-hover: #f8a482; --hui-accent-soft: #33190f; --hui-accent-text: #1f0a02; --hui-focus: rgb(245 135 90 / 0.4); }
+  :root:not([data-theme="light"])[data-hui-accent="violet"] { --hui-accent: #a78bfa; --hui-accent-hover: #bba6fb; --hui-accent-soft: #241a3d; --hui-accent-text: #140a2e; --hui-focus: rgb(167 139 250 / 0.4); }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --hui-bg: #0e1116;
+  --hui-surface: #161a21;
+  --hui-surface-2: #1c212a;
+  --hui-surface-3: #252b36;
+  --hui-border: #262c37;
+  --hui-border-strong: #353d4b;
+  --hui-border-input: #636d7d;
+  --hui-text:#e8ebf0;
+  --hui-text-2: #aab2bf;
+  --hui-text-3: #8c95a3;
+  --hui-accent: #6b95f5;
+  --hui-accent-hover: #86a8f7;
+  --hui-accent-soft: #1b2743;
+  --hui-accent-text: #0b1020;
+  --hui-focus: rgb(107 149 245 / 0.4);
+  --hui-success: #4cc38a;
+  --hui-success-soft: #13291f;
+  --hui-warning: #e7a23b;
+  --hui-warning-soft: #2e2211;
+  --hui-danger: #f07070;
+  --hui-danger-hover: #f48b8b;
+  --hui-danger-soft: #331819;
+  --hui-info: #5bb8d6;
+  --hui-info-soft: #122a33;
+  --hui-on-status: #0e1116;
+  --hui-chart-1: #6b95f5;
+  --hui-chart-2: #f0975a;
+  --hui-chart-3: #3cc4b4;
+  --hui-chart-4: #b49afb;
+  --hui-chart-5: #f27aa9;
+  --hui-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --hui-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.25);
+  --hui-shadow-lg: 0 16px 40px rgb(0 0 0 / 0.5);
+}
+:root[data-theme="dark"][data-hui-accent="blue"] { --hui-accent: #6b95f5; --hui-accent-hover: #86a8f7; --hui-accent-soft: #1b2743; --hui-accent-text: #0b1020; --hui-focus: rgb(107 149 245 / 0.4); }
+:root[data-theme="dark"][data-hui-accent="teal"] { --hui-accent: #2cc4b0; --hui-accent-hover: #5ad8c6; --hui-accent-soft: #0f2a28; --hui-accent-text: #04201d; --hui-focus: rgb(44 196 176 / 0.4); }
+:root[data-theme="dark"][data-hui-accent="green"] { --hui-accent: #47c977; --hui-accent-hover: #74d998; --hui-accent-soft: #11291a; --hui-accent-text: #052e16; --hui-focus: rgb(71 201 119 / 0.4); }
+:root[data-theme="dark"][data-hui-accent="amber"] { --hui-accent: #f0b232; --hui-accent-hover: #f5c662; --hui-accent-soft: #2e2410; --hui-accent-text: #1f1400; --hui-focus: rgb(240 178 50 / 0.4); }
+:root[data-theme="dark"][data-hui-accent="red-orange"] { --hui-accent: #f5875a; --hui-accent-hover: #f8a482; --hui-accent-soft: #33190f; --hui-accent-text: #1f0a02; --hui-focus: rgb(245 135 90 / 0.4); }
+:root[data-theme="dark"][data-hui-accent="violet"] { --hui-accent: #a78bfa; --hui-accent-hover: #bba6fb; --hui-accent-soft: #241a3d; --hui-accent-text: #140a2e; --hui-focus: rgb(167 139 250 / 0.4); }
+/* hangar-ui tokens: end */
+
+/* shadcn/ui's semantic colours, read from the Hangar UI tokens above. */
+:root {
+  --background: var(--hui-bg);
+  --foreground: var(--hui-text);
+  --card: var(--hui-surface);
+  --card-foreground: var(--hui-text);
+  --popover: var(--hui-surface);
+  --popover-foreground: var(--hui-text);
+  --primary: var(--hui-accent);
+  --primary-foreground: var(--hui-accent-text);
+  --primary-soft: var(--hui-accent-soft);
+  --secondary: var(--hui-surface-2);
+  --secondary-foreground: var(--hui-text);
+  --muted: var(--hui-surface-2);
+  --muted-foreground: var(--hui-text-2);
+  --accent: var(--hui-surface-3);
+  --accent-foreground: var(--hui-text);
+  --destructive: var(--hui-danger);
+  --destructive-foreground: var(--hui-on-status);
+  --destructive-soft: var(--hui-danger-soft);
+  --success: var(--hui-success);
+  --success-soft: var(--hui-success-soft);
+  --warning: var(--hui-warning);
+  --warning-soft: var(--hui-warning-soft);
+  --info: var(--hui-info);
+  --info-soft: var(--hui-info-soft);
+  --border: var(--hui-border);
+  --input: var(--hui-border-input);
+  --ring: var(--hui-accent);
+  --chart-1: var(--hui-chart-1);
+  --chart-2: var(--hui-chart-2);
+  --chart-3: var(--hui-chart-3);
+  --chart-4: var(--hui-chart-4);
+  --chart-5: var(--hui-chart-5);
+  --sidebar: var(--hui-surface);
+  --sidebar-foreground: var(--hui-text);
+  --sidebar-primary: var(--hui-accent);
+  --sidebar-primary-foreground: var(--hui-accent-text);
+  --sidebar-accent: var(--hui-surface-2);
+  --sidebar-accent-foreground: var(--hui-text);
+  --sidebar-border: var(--hui-border);
+  --sidebar-ring: var(--hui-accent);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--hui-font);
+    font-size: var(--hui-font-size);
+    line-height: var(--hui-leading);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+  h1 {
+    font-size: var(--hui-text-xl);
+    font-weight: var(--hui-display-weight);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  h2 {
+    font-size: var(--hui-text-lg);
+    font-weight: 620;
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

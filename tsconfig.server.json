@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": ".",
+    "outDir": ".hangar/server-js",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "rewriteRelativeImportExtensions": true,
+    "resolveJsonModule": true,
+    "noEmitOnError": true,
+    "sourceMap": false
+  },
+  "include": ["server/**/*.ts", "shared/**/*.ts"]
+}
